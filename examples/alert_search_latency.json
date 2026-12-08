@@ -1,0 +1,9 @@
+{
+  "source": "sentry",
+  "alert_name": "HighLatency",
+  "service": "search-api",
+  "severity": "warning",
+  "summary": "p95 latency above 1500ms on search-api",
+  "labels": {"env": "prod", "region": "ap-south-1"},
+  "fired_at": "2026-12-08T10:40:00Z"
+}

@@ -1,0 +1,9 @@
+{
+  "source": "prometheus",
+  "alert_name": "HighErrorRate",
+  "service": "checkout-api",
+  "severity": "critical",
+  "summary": "5xx error rate above 5% for 5 minutes on checkout-api",
+  "labels": {"env": "prod", "region": "ap-south-1"},
+  "fired_at": "2026-12-08T09:12:00Z"
+}

@@ -1,0 +1,62 @@
+{
+  "services": {
+    "checkout-api": {
+      "current_version": "v1.42.0",
+      "replicas": 6,
+      "logs": [
+        {"ts": "2026-12-08T09:05:41Z", "level": "INFO", "message": "Deployment v1.42.0 rolled out (6/6 pods ready)"},
+        {"ts": "2026-12-08T09:06:02Z", "level": "ERROR", "message": "POST /v2/checkout 500 KeyError: 'currency' at pricing/totals.py:88 in compute_totals", "trace_id": "9f1c2a"},
+        {"ts": "2026-12-08T09:06:05Z", "level": "ERROR", "message": "POST /v2/checkout 500 KeyError: 'currency' at pricing/totals.py:88 in compute_totals", "trace_id": "9f1c2b"},
+        {"ts": "2026-12-08T09:07:11Z", "level": "WARN", "message": "Retrying payment intent creation (attempt 2/3)"},
+        {"ts": "2026-12-08T09:08:30Z", "level": "ERROR", "message": "POST /v2/checkout 500 KeyError: 'currency' at pricing/totals.py:88 in compute_totals", "trace_id": "9f1c3d"},
+        {"ts": "2026-12-08T09:10:12Z", "level": "ERROR", "message": "POST /v2/checkout 500 KeyError: 'currency' at pricing/totals.py:88 in compute_totals", "trace_id": "9f1c4e"}
+      ],
+      "metrics": {
+        "error_rate_pct": 18.4, "error_rate_baseline_pct": 0.3,
+        "p95_latency_ms": 420, "p95_latency_baseline_ms": 390,
+        "cpu_pct": 41, "memory_pct": 55, "db_pool_in_use_pct": 37,
+        "requests_per_min": 5200
+      },
+      "commits": [
+        {"sha": "a1b9c3e", "author": "dev-pricing", "ts": "2026-12-08T08:51:00Z",
+         "message": "refactor: move currency into PricingContext", "files": ["pricing/totals.py", "pricing/context.py"],
+         "diff": "--- a/pricing/totals.py\n+++ b/pricing/totals.py\n@@ -85,7 +85,7 @@ def compute_totals(cart, ctx):\n-    currency = ctx.currency\n+    currency = cart.meta['currency']  # moved to PricingContext in v1.42\n     subtotal = sum(i.price for i in cart.items)\n"},
+        {"sha": "77d0e12", "author": "dev-web", "ts": "2026-12-07T16:20:00Z",
+         "message": "chore: bump fastapi to 0.165", "files": ["requirements.txt"],
+         "diff": "-fastapi==0.164.0\n+fastapi==0.165.2\n"},
+        {"sha": "5c3e9aa", "author": "dev-pricing", "ts": "2026-12-06T11:02:00Z",
+         "message": "feat: GST breakdown on invoices", "files": ["pricing/tax.py"],
+         "diff": "+def gst_breakdown(total):\n+    ...\n"}
+      ],
+      "deploys": [
+        {"version": "v1.42.0", "ts": "2026-12-08T09:05:30Z", "commit": "a1b9c3e", "status": "active"},
+        {"version": "v1.41.3", "ts": "2026-12-07T17:00:00Z", "commit": "77d0e12", "status": "previous"},
+        {"version": "v1.41.2", "ts": "2026-12-06T12:00:00Z", "commit": "5c3e9aa", "status": "previous"}
+      ]
+    },
+    "search-api": {
+      "current_version": "v3.8.1",
+      "replicas": 3,
+      "logs": [
+        {"ts": "2026-12-08T10:31:10Z", "level": "WARN", "message": "Connection pool exhausted (50/50), request queued 812ms"},
+        {"ts": "2026-12-08T10:33:44Z", "level": "WARN", "message": "Connection pool exhausted (50/50), request queued 1430ms"},
+        {"ts": "2026-12-08T10:35:02Z", "level": "ERROR", "message": "GET /search 504 upstream timeout after 3000ms"},
+        {"ts": "2026-12-08T10:38:20Z", "level": "WARN", "message": "CPU throttling detected on pod search-api-7c9d (95%)"}
+      ],
+      "metrics": {
+        "error_rate_pct": 1.9, "error_rate_baseline_pct": 0.2,
+        "p95_latency_ms": 2380, "p95_latency_baseline_ms": 310,
+        "cpu_pct": 95, "memory_pct": 71, "db_pool_in_use_pct": 100,
+        "requests_per_min": 14100, "requests_per_min_baseline": 6200
+      },
+      "commits": [
+        {"sha": "c0ffee1", "author": "dev-search", "ts": "2026-12-05T09:00:00Z",
+         "message": "docs: update ranking README", "files": ["README.md"], "diff": "+ranking notes\n"}
+      ],
+      "deploys": [
+        {"version": "v3.8.1", "ts": "2026-12-05T10:00:00Z", "commit": "c0ffee1", "status": "active"},
+        {"version": "v3.8.0", "ts": "2026-12-01T10:00:00Z", "commit": "b16b00b", "status": "previous"}
+      ]
+    }
+  }
+}
